@@ -14,7 +14,9 @@ The H-1B lottery now gives more entries to jobs with a higher wage level. A Leve
 
 Your level depends on your job, your salary and where the job is. So the same offer can be Level 2 in one city and Level 4 in another. All of the data is public, but it sits in large government files that are hard to use when you are trying to decide on an offer.
 
-This project puts it on one map, in plain language, and hopes to make a stressful process a little easier.
+This project puts it on one map, in plain language.
+
+I'm a full-time MBA student at Georgia Tech, and for international students like me, this is our reality. I wanted to build something that helps. It can't make the process itself easier, but it can make things easier to see, so we can plan properly.
 
 ## Who it is for
 
