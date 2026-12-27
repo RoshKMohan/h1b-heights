@@ -1,0 +1,16 @@
+{
+  "name": "h1b-heights-build",
+  "private": true,
+  "license": "MIT",
+  "description": "Tools that prepare the data for H1B Heights",
+  "type": "module",
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-geo-projection": "^4.0.1",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "polylabel": "^2.1.0",
+    "zipcodes": "^8.0.0"
+  }
+}

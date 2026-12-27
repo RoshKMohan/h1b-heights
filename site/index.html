@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>H1B Heights</title>
+<meta name="claude:search" content="An interactive 3D map of every US county showing which H-1B wage level a salary reaches for a chosen job. Type a job title, salary and city, drag the slider, click a county to see its four wage levels and lottery entries, and preview the February 2027 levels. White map with green counties rising by level. Also known as an H-1B wage level map.">
+<meta name="description" content="See which H-1B wage level your job offer reaches in every US county.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0b3d35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find your best H-1B odds, and the companies that file for them.">
+<meta property="og:description" content="Type a job and a salary to see your wage level in every US county, who files for H-1B workers there, and who likely skips the lottery.">
+<meta property="og:image" content="https://h1bheights.com/share.png">
+<meta property="og:url" content="https://h1bheights.com/">
+<link rel="canonical" href="https://h1bheights.com/">
+<meta property="og:site_name" content="H1B Heights">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <p class="brand">H1B Heights</p>
+  <h1>Find your best H-1B odds, and the companies that file for them.</h1>
+  <div id="idea"><p>The more a job pays for its city, the higher your <b>wage level</b>. A higher level means more entries in the lottery.</p>
+    <ol aria-label="Lottery entries for each wage level"><li><i></i><span>Level 1</span></li><li><i></i><i></i><span>Level 2</span></li><li><i></i><i></i><i></i><span>Level 3</span></li><li><i></i><i></i><i></i><i></i><span>Level 4</span></li></ol></div>
+  <form id="ask" autocomplete="off">
+    <div class="field pick">
+      <label for="job">Job title</label>
+      <input id="job" type="text" role="combobox" aria-expanded="false" aria-controls="job-list" aria-autocomplete="list" spellcheck="false" placeholder="Such as data analyst">
+      <ul id="job-list" role="listbox" hidden></ul>
+    </div>
+    <p id="code"></p>
+    <div id="matches" hidden></div>
+    <div class="field">
+      <label for="pay">Salary a year (a guess is fine)</label>
+      <div class="money"><span>$</span><input id="pay" type="text" inputmode="decimal" spellcheck="false" placeholder="Your offer"></div>
+      <input id="drag" type="range" min="40000" max="300000" step="1000" aria-label="Salary a year">
+      <p id="pay-note" role="status" hidden></p>
+    </div>
+    <div class="field pick">
+      <label for="place">Where is the job? (optional)</label>
+      <input id="place" type="text" role="combobox" aria-expanded="false" aria-controls="place-list" aria-autocomplete="list" spellcheck="false" placeholder="City, county or ZIP code">
+      <ul id="place-list" role="listbox" hidden></ul>
+    </div>
+    <button id="go" type="submit">See my result</button>
+    <p id="need" role="alert" hidden></p>
+  </form>
+  <div id="rule" role="radiogroup" aria-labelledby="rule-name"><p id="rule-name">Levels on the map</p>
+    <label><input type="radio" name="rule" value="now" checked><span>Today</span></label>
+    <label><input type="radio" name="rule" value="new"><span>From Feb 9</span></label>
+  </div>
+  <p id="rule-note"></p>
+  <button class="link" data-open="how" id="how-a">How this works</button>
+</aside>
+<main>
+  <section id="stage" aria-label="Map of the United States by county">
+    <canvas id="map" tabindex="0" aria-label="County map. Use the place search or the list of cities for the same information."></canvas>
+    <svg id="names" aria-hidden="true"></svg>
+    <div id="pin" hidden aria-hidden="true"><div></div></div>
+    <div id="tip" hidden></div>
+    <p id="wait">Drawing the map…</p>
+    <div id="mode" role="group" aria-label="What the map shows" hidden><button data-mode="level" aria-pressed="true">Wage level</button><button data-mode="work" aria-pressed="false">Companies</button><button data-mode="skip" aria-pressed="false">Skips the lottery</button></div>
+    <button id="chip" hidden></button>
+    <div class="tools">
+      <div class="keys"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="tilt" aria-pressed="true">3D</button><button id="home" hidden>Whole US</button></div>
+    </div>
+    <div id="cards"></div>
+  </section>
+  <section id="sum"><div id="answer" tabindex="-1" aria-live="polite"><p id="example" hidden><b id="sample">Example</b> <button class="link" id="mine">Clear it and use my offer</button></p><h2 id="count"></h2><p id="then"></p><div id="both" role="group" aria-label="Your level today and from February 9" hidden></div><p id="next" hidden>The next lottery is expected in March 2027. The government has not said which levels it will use.</p><ul id="facts"></ul><button class="link" id="to-todo" hidden>See what you can do</button><button id="try" hidden>Show me an example</button></div><div id="legend"><p id="levels-name">Across the US</p><div id="levels"></div></div>
+    <div id="keep" hidden><button id="take">Copy my result</button><label><input type="checkbox" id="with-pay"> Include my salary</label><button class="link" id="again">Start over</button><p id="kept" role="status"></p></div>
+    <p id="skip" hidden><b>You might not need the lottery.</b> Universities, nonprofits affiliated with them, and nonprofit or government research organizations can file any time of year. Ask the employer if they are "cap-exempt". <button class="link" id="where">Show them on the map</button></p></section>
+  <section id="hiring" hidden><h2 id="h-title"></h2><p id="h-sum"></p><div id="h-tabs" role="group" aria-label="Which companies"></div><div id="h-list"></div><button class="link" id="h-more"></button><button class="link" id="h-wide"></button><p id="h-note"></p></section>
+  <section id="todo" tabindex="-1" hidden><h2>What you can do</h2><ol></ol></section>
+  <section id="cities" hidden><h2 id="m-title"></h2><p id="m-sum"></p><p id="m-code"></p><ol id="bands"></ol></section>
+  <footer>Wages: US Department of Labor, July 2026 to June 2027. Companies: US Department of Labor, October 2025 to September 2026. Shapes: US Census Bureau. Cities: GeoNames. Not legal advice. <button class="link" data-open="how" id="how-b">How this works</button></footer>
+</main>
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title" tabindex="-1">How this works</h2>
+  <p>The H-1B lottery gives more entries to higher wage levels: Level 4 gets four, Level 3 three, Level 2 two and Level 1 one. Your level is the highest one your salary meets or beats, for your occupation, in the place where you will work.</p>
+  <p><b>The chances</b> come from the Department of Homeland Security, which projected about 15% for one entry, 31% for two, 46% for three and 61% for four. They were worked out for the first weighted lottery, from earlier registration numbers. In that lottery, in March 2026, far fewer people registered than the year before, so real chances may have been higher. The government has not published the results for each level. Chances change every year, and no one can promise a result.</p>
+  <p><b>Some employers skip the lottery.</b> Universities, nonprofits affiliated with them, and nonprofit or government research organizations are usually exempt from the yearly limit.</p>
+  <p><b>The companies</b> come from the Department of Labor's list of approved H-1B filings, called labor condition applications. We count the 150,000 or so that asked for new hires from October 2025 to September 2026. A filing comes before the lottery, so many never led to a job. The pay shown is the middle of the lowest pay each company listed.</p>
+  <p><b>"Likely skips the lottery" is our guess.</b> We look for universities, hospitals named for one, and well-known research groups. We will miss some and may get a few wrong, so always ask the employer.</p>
+  <p><b>The wages</b> are the Department of Labor's official tables for July 2026 to June 2027, turned from hourly to yearly at 2,080 hours. Check any wage on the <a href="https://flag.dol.gov/wage-data/wage-search" target="_blank" rel="noopener">official wage search</a>.</p>
+  <p><b>The February 2027 view is an estimate.</b> A final rule raises the levels from about the 17th, 34th, 50th and 67th percentiles of local pay to the 34th, 52nd, 70th and 88th. The official tables are not out, so we work out the new amounts from the shape of today's wages. Our method comes within about 4% of the averages the government published for each level, but one place or job can be further off.</p>
+  <p><b>Which levels will the next lottery use?</b> Registration is expected in March 2027, after the new levels start. The new levels apply to wage paperwork filed from February 9. The government has not said which levels it will use to count entries, so we show both.</p>
+  <p><b>Your employer chooses the occupation code</b>, based on the real duties of the job. Ask which one they plan to use. If you will work in several places, the lowest level counts.</p>
+  <p><b>The place must be where you will really work.</b> Use this to understand and compare genuine offers.</p>
+  <p><b>Your privacy:</b> the job and salary you type stay in your browser and are never sent anywhere. This tab remembers them if you refresh, and forgets them when you close it. There are no accounts, ads or trackers.</p>
+  <p>This is general information, not legal advice. An immigration attorney can advise you on your own case. Rules last checked on December 26, 2026.</p>
+  <button data-close id="how-close">Close</button>
+</dialog>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="titles.js"></script>
+<script src="map3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
