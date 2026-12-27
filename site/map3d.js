@@ -76,7 +76,8 @@ function makeMap(canvas, topo, { onHover, onPick, onFrame }) {
   // for the names on top: where a spot on the map lands on the screen, and how many pixels one map unit takes
   const v3 = new T.Vector3(), pen = { get w() { return w; }, get h() { return h; }, unit: () => 1 / unit(), lift: i => now[i * 4 + 3], pop: () => u.pop.value, get near() { return near; }, get flying() { return !!trip; }, get landed() { return near && landed < 9; }, get far() { return view.d / fit; }, at(x, y, z) { v3.set(x - 487.5, 305 - y, z).project(cam); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]; } };
   function step(t) {
-    const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; let busy = false;
+    const dt = Math.max(0.001, Math.min(0.05, (t - last) / 1000 || 0.016)); last = t; // a busy browser can hand over a time from before the last one
+    let busy = false;
     const k = calm ? 1 : 1 - Math.exp(-dt * 6.5), kc = calm ? 1 : 1 - Math.exp(-dt * 7);
     for (let i = 0; i < n; i++) { if (wait[i] > 0 && !calm) { wait[i] -= dt; busy = true; continue; } for (let j = i * 4; j < i * 4 + 4; j++) { const d = goal[j] - now[j]; if (Math.abs(d) > 0.002) { now[j] += d * k; busy = true; } else now[j] = goal[j]; } }
     if (busy) state.needsUpdate = true;

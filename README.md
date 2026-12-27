@@ -4,7 +4,7 @@
 
 Type a job title and a salary. H1B Heights shows which H-1B wage level it reaches in every US county, who files for H-1B workers in that job, and which employers likely skip the lottery. It is free, with no account and no tracking.
 
-**Website:** https://h1bheights.com (launching soon)
+**Website:** https://h1bheights.com
 
 ![The map zoomed in on Atlanta, with the pay needed for each wage level](docs/atlanta.png)
 
