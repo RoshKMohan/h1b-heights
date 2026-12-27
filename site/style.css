@@ -201,3 +201,4 @@ dialog button{margin-top:20px;min-height:46px;padding:0 24px;border:0;border-rad
 }
 @media(min-width:1020px) and (max-width:1180px){.card.second{display:none}#mode button{padding:0 10px;font-size:14px}}
 h1 .one{white-space:nowrap}
+aside{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}

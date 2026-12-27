@@ -24,3 +24,7 @@ A few rules keep the site trustworthy:
 - Use plain words. Many visitors read English as a second language.
 - Send nothing about the visitor anywhere. No trackers, and no files loaded from other sites.
 - Never add names or contact details of people from the government files.
+
+## Changing style.css or a script
+
+Browsers keep these files for a few hours. When you change one, raise the `?v=` number next to it in `site/index.html`, so returning visitors get the new version straight away.
